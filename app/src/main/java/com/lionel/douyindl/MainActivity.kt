@@ -203,7 +203,7 @@ class MainActivity : Activity() {
                     }
                 }
             }
-            (coverView.parent?.parent as? ViewGroup)?.visibility = ViewGroup.VISIBLE
+            (coverView.parent as? ViewGroup)?.visibility = ViewGroup.VISIBLE
         } catch (e: Exception) {
             log("WARN: 预览解析失败 (${e.message})")
         }
