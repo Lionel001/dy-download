@@ -86,7 +86,17 @@ class _DouyinFixIE(_BuiltinDouyinIE):
                 'Fresh cookies (not necessarily logged in) are needed',
                 expected=not self._get_cookies(self._WEBPAGE_HOST).get('s_v_web_id'))
 
-        return {**self._parse_aweme_video_app(aweme_detail), 'http_headers': {'Referer': self._WEBPAGE_HOST}}
+        result = self._parse_aweme_video_app(aweme_detail)
+        uri = traverse_obj(aweme_detail, ('video', 'play_addr', 'uri'))
+        if uri:
+            result.setdefault('formats', []).append({
+                'format_id': 'ratio-default',
+                'url': f'https://aweme.snssdk.com/aweme/v1/play/?video_id={uri}&ratio=default&line=0',
+                'ext': 'mp4',
+                'quality': 100,
+                'format_note': 'original quality (ratio=default)',
+            })
+        return {**result, 'http_headers': {'Referer': self._WEBPAGE_HOST}}
 
 
 def _apply_douyin_patch():
